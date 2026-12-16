@@ -1,15 +1,15 @@
 {
-  "version": "22.0",
-  "versionCode": 217,
+  "version": "5.0.0",
+  "versionCode": 500,
   "apkUrl": "https://www.mediafire.com/file/9jxpqwqsohpnida/PrimeblogV25.apk/file",
-  "title": "New Update Available!",
-  "message": "4∆4 Not Found V22.0 is ready.\n• CFPT package updated (ZIP + new launcher)\n• New CF-PH icon\n• UI improvements on Private Resources\n• Performance improvements\n• Bug fixes",
+  "title": "Prime Forge v5.0 is here",
+  "message": "Prime Forge v5.0 — new brand, a fully redesigned interface and a round of fixes.\n• New Prime Forge identity\n• Redesigned navigation, pages and music player\n• Faster page loads\n• Bug fixes and security hardening",
   "forceUpdate": false,
   "changelog": [
-    "CFPT.zip replaces old CF-PH.rar",
-    "New Start.bat launcher with auto-sign & START confirmation",
-    "Updated CF-PH package icon",
-    "UI polish on Private Resources page",
-    "Version bump to 22.0"
+    "Rebrand to Prime Forge with a new logo and design system",
+    "Redesigned navigation, layout and mobile experience",
+    "Rebuilt music player, intro and update prompt",
+    "Fixed the update checker, stats counter and menu highlighting",
+    "Removed unused Firebase scripts and heavy audio preloading"
   ]
 }
