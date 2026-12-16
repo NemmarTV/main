@@ -1,0 +1,222 @@
+/* =========================
+   Prime Forge v5.0 — floating music dock
+   Bottom-left, so it never collides with the back-to-top button (bottom-right).
+   .pb-* class names are kept so js/player.js stays a surgical change.
+========================= */
+.pb-player {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  z-index: 120;
+  width: min(380px, calc(100vw - 32px));
+  overflow: hidden;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--pf-surface, #14161d) 94%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--pf-line-2, rgba(255, 255, 255, 0.14));
+  box-shadow: var(--pf-shadow, 0 18px 44px -18px rgba(0, 0, 0, 0.8)), 0 0 0 1px rgba(0, 0, 0, 0.3);
+  color: var(--pf-text, #f4f5f8);
+  font-family: var(--pf-font-body, system-ui, sans-serif);
+  transition: transform 0.3s var(--pf-ease, ease), opacity 0.3s, visibility 0.3s;
+  touch-action: manipulation;
+}
+
+.pb-player.hidden {
+  transform: translateY(16px) scale(0.98);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pb-player * { box-sizing: border-box; }
+
+/* Progress rail on the top edge */
+.pb-seek-track {
+  position: relative;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+}
+
+.pb-seek-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--pf-grad, linear-gradient(90deg, #ff4d17, #ffb21f));
+  pointer-events: none;
+  transition: width 0.12s linear;
+}
+
+.pb-seek {
+  position: absolute;
+  inset: -6px 0;
+  width: 100%;
+  height: calc(100% + 12px);
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.pb-player-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "meta  right"
+    "center center";
+  align-items: center;
+  gap: 10px 12px;
+  padding: 12px 14px 12px;
+}
+
+.pb-player-meta { grid-area: meta; display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pb-player-right { grid-area: right; display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+.pb-player-center {
+  grid-area: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pb-art-wrap {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--pf-bg-2, #0f1117);
+  border: 1px solid var(--pf-line, rgba(255, 255, 255, 0.08));
+  overflow: hidden;
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+.pb-art-wrap.is-playing {
+  border-color: var(--pf-ember-b, rgba(255, 90, 31, 0.32));
+  box-shadow: 0 0 0 3px var(--pf-ember-a, rgba(255, 90, 31, 0.14));
+}
+
+.pb-player-art { width: 24px; height: 24px; object-fit: contain; display: block; }
+
+.pb-player-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+
+.pb-player-title {
+  font-family: var(--pf-font-head, "Chakra Petch", sans-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pb-player-artist {
+  font-size: 0.75rem;
+  color: var(--pf-text-3, #8d94a5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pb-player-controls { display: flex; align-items: center; gap: 4px; }
+
+.pb-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pf-text-2, #b9bfcc);
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pb-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--pf-text, #f4f5f8); }
+.pb-btn:active { transform: scale(0.94); }
+.pb-btn:focus-visible,
+.pb-player-toggle:focus-visible,
+.pb-volume:focus-visible { outline: 2px solid var(--pf-gold, #ffb21f); outline-offset: 2px; }
+
+.pb-btn-play {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  background: var(--pf-grad, linear-gradient(135deg, #ff4d17, #ffb21f));
+  color: #1a0f02;
+  box-shadow: 0 8px 20px -8px rgba(255, 90, 31, 0.7);
+}
+
+.pb-btn-play:hover { background: var(--pf-grad, linear-gradient(135deg, #ff4d17, #ffb21f)); color: #1a0f02; filter: brightness(1.08); }
+
+.pb-btn.active { color: var(--pf-gold, #ffb21f); }
+
+.pb-time-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--pf-font-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  color: var(--pf-text-3, #8d94a5);
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-time-sep { opacity: 0.5; }
+
+.pb-volume {
+  width: 84px;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pb-volume::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--pf-text, #f4f5f8); border: 0; }
+.pb-volume::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--pf-text, #f4f5f8); border: 0; }
+
+/* Toggle button */
+.pb-player-toggle {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 121;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pf-line-2, rgba(255, 255, 255, 0.14));
+  background: var(--pf-surface-2, #1a1d26);
+  color: var(--pf-text, #f4f5f8);
+  cursor: pointer;
+  box-shadow: var(--pf-shadow, 0 18px 44px -18px rgba(0, 0, 0, 0.8));
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pb-player-toggle:hover { background: var(--pf-ember-a, rgba(255, 90, 31, 0.14)); border-color: var(--pf-ember-b, rgba(255, 90, 31, 0.32)); color: var(--pf-gold, #ffb21f); }
+.pb-player-toggle[aria-expanded="true"] { color: var(--pf-gold, #ffb21f); border-color: var(--pf-ember-b, rgba(255, 90, 31, 0.32)); }
+.pb-player-toggle:active { transform: scale(0.95); }
+
+/* Keeps the last lines of the footer clear of the fixed buttons */
+body.has-pb-player { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+
+@media (max-width: 420px) {
+  .pb-volume { display: none; }
+  .pb-player-artist { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-player, .pb-seek-fill, .pb-art-wrap, .pb-btn { transition: none; }
+}

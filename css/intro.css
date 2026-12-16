@@ -1,0 +1,98 @@
+/* =========================
+   Prime Forge v5.0 — intro splash
+========================= */
+.pf-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 22px;
+  cursor: pointer;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 42%, rgba(255, 90, 31, 0.2), transparent 70%),
+    var(--pf-bg, #0a0b0f);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s;
+}
+
+.pf-intro.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pf-intro-mark {
+  display: grid;
+  place-items: center;
+  animation: pfIntroPulse 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 12px 40px rgba(255, 90, 31, 0.45));
+}
+
+.pf-intro-mark img {
+  display: block;
+  width: 96px;
+  height: 96px;
+}
+
+.pf-intro-brand {
+  font-family: var(--pf-font-head, "Chakra Petch", system-ui, sans-serif);
+  font-weight: 700;
+  font-size: clamp(20px, 4.6vw, 28px);
+  letter-spacing: 0.22em;
+  color: var(--pf-text, #f4f5f8);
+  opacity: 0;
+  animation: pfIntroUp 0.5s ease 0.15s forwards;
+}
+
+.pf-intro-brand span {
+  background: var(--pf-grad-text, linear-gradient(90deg, #ff6a2b, #ffb21f));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.pf-intro-bar {
+  width: min(180px, 50vw);
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.pf-intro-bar > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--pf-grad, linear-gradient(135deg, #ff4d17, #ffb21f));
+  animation: pfIntroLoad 1s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards;
+}
+
+@keyframes pfIntroPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+@keyframes pfIntroUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pfIntroLoad {
+  to { width: 100%; }
+}
+
+body.pf-intro-lock { overflow: hidden; }
+
+@media (max-width: 480px) {
+  .pf-intro-mark img { width: 80px; height: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-intro, .pf-intro-mark, .pf-intro-brand, .pf-intro-bar > span { animation: none; transition: none; }
+  .pf-intro-brand { opacity: 1; }
+  .pf-intro-bar > span { width: 100%; }
+}

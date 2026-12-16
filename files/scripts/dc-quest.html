@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Discord Quest Completer — Prime Forge</title>
+  <!-- pf:head -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0b0f" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="application-name" content="Prime Forge" />
+  <link rel="icon" type="image/svg+xml" href="../../images/brand/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../../images/brand/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../../images/brand/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../css/prime-forge.css?v=5.0.0" />
+  <link rel="stylesheet" href="../../css/pf-pages.css?v=5.0.0" />
+  <link rel="stylesheet" href="../../css/intro.css?v=5.0.0" />
+  <link rel="canonical" href="https://nemmartv.github.io/main1/files/scripts/dc-quest.html" />
+  <!-- /pf:head -->
+</head>
+<body data-page="downloads">
+  <svg xmlns="http://www.w3.org/2000/svg" class="pf-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="pf-mark" viewBox="0 0 256 256">
+      <defs>
+        <linearGradient id="pfg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff4d17"/>
+          <stop offset="1" stop-color="#ffb21f"/>
+        </linearGradient>
+      </defs>
+      <path d="M128 16 L225 72 V184 L128 240 L31 184 V72 Z" fill="url(#pfg)" stroke="url(#pfg)" stroke-width="10" stroke-linejoin="round"/>
+      <path fill="#0b0c10" fill-rule="evenodd" d="M88 54 H148 A37 37 0 0 1 148 128 H114 V170 H88 Z"/>
+      <path fill="#0b0c10" d="M56 166 H142 C142 178 134 184 126 186 L130 204 H78 L84 186 C68 184 58 176 56 166 Z"/>
+      <path fill="url(#pfg)" d="M142 82 L148.5 95 L162 101 L148.5 107 L142 120 L135.5 107 L122 101 L135.5 95 Z"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>
+    </symbol>
+    <symbol id="b-discord" viewBox="0 0 24 24">
+      <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+    </symbol>
+  </svg>
+
+  <div class="pf-bg" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav" aria-label="Primary">
+      <a href="../../index.html" class="brand" aria-label="Prime Forge — home">
+        <svg class="brand-mark" viewBox="0 0 256 256" aria-hidden="true"><use href="#pf-mark"/></svg>
+        <span class="brand-text">
+          <span class="brand-name">PRIME<b>FORGE</b></span>
+          <span class="brand-tag">Esports • Community • Competitive</span>
+        </span>
+      </a>
+      <div class="nav-right">
+        <a class="btn btn-primary btn-sm btn-discord nav-cta" href="https://discord.gg/FweAccztUr" target="_blank" rel="noopener">
+          <svg class="icon icon-fill" aria-hidden="true"><use href="#b-discord"/></svg>
+          <span class="nav-cta-label">Discord</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="container page-head">
+      <a href="../../download.html" class="btn btn-sm btn-ghost" style="margin-bottom:18px;">← Back to Downloads</a>
+      <div class="section-label">Scripts</div>
+      <h1>PrimeForce Discord Quest Completer</h1>
+      <p class="lead">Automatically complete Discord quests with one click. Lightweight JS script for Discord on PC.</p>
+    </div>
+
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="post-guide">
+
+          <!-- Warning -->
+          <div class="ps-box">
+            <strong>⚠ Warning:</strong> Using quest automation can result in account restrictions. Use at your own risk.
+          </div>
+
+          <!-- Step 1 -->
+          <div class="step">
+            <div class="step-title">
+              <span class="step-num">1</span>
+              Enable DevTools (one-time only)
+            </div>
+            <ol class="step-list">
+              <li>Press <kbd>Win</kbd> + <kbd>R</kbd></li>
+              <li>Type <code>%appdata%</code> and press Enter</li>
+              <li>Open the folder named <code>discord</code></li>
+              <li>Open the file <code>settings.json</code> with Notepad</li>
+              <li>Replace <strong>everything</strong> inside with the code below</li>
+              <li>Save the file and fully restart Discord</li>
+            </ol>
+
+            <pre style="background:var(--pf-bg-2);border:1px solid var(--pf-line-2);border-radius:12px;padding:16px;font-size:13px;overflow-x:auto;margin-top:16px;color:var(--pf-text-2);font-family:var(--pf-font-mono);line-height:1.55;"><code>{
+  "IS_MAXIMIZED": true,
+  "IS_MINIMIZED": false,
+  "WINDOW_BOUNDS": {
+    "x": 112,
+    "y": 60,
+    "width": 1284,
+    "height": 724
+  },
+  "DANGEROUS_ENABLE_DEVTOOLS_ONLY_ENABLE_IF_YOU_KNOW_WHAT_YOURE_DOING": true,
+  "MIN_WIDTH": 940,
+  "MIN_HEIGHT": 500,
+  "chromiumSwitches": {}
+}</code></pre>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step">
+            <div class="step-title">
+              <span class="step-num">2</span>
+              Run the Script
+            </div>
+            <ol class="step-list">
+              <li>Open Discord (desktop app)</li>
+              <li>Go to the <strong>Quests</strong> page and accept all available quests</li>
+              <li>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>I</kbd></li>
+              <li>Click the <strong>Console</strong> tab</li>
+              <li>Type <code>allow pasting</code> then press Enter</li>
+              <li>Paste the full script and press Enter</li>
+            </ol>
+            <div class="step-hint" style="margin-top:16px;">
+              A floating panel will appear. You can hide it, change theme, and control auto-enroll / auto-claim.
+            </div>
+          </div>
+
+          <!-- Download -->
+          <div class="step" style="text-align:center;">
+            <div class="step-title" style="justify-content:center;">
+              <span class="step-num">3</span>
+              Download the Script
+            </div>
+            <p style="color:var(--pf-text-2);font-size:0.95rem;margin-bottom:18px;">
+              The file contains both Step 1 settings and the full script.
+            </p>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+              <a href="DC-Quest-Completer.txt" class="btn btn-primary" download>
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                Download Script
+              </a>
+              <a href="../../download.html" class="btn btn-ghost">Back to Downloads</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;margin-top:0;padding-top:0;">
+        <p class="footer-copy">© 2026 Prime Forge · Owner [Code.Dev] Nems · <span class="chip">v5.0</span></p>
+        <p class="footer-copy">Not affiliated with any game publisher.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Back to top">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+
+  <script src="../../js/main.js?v=5.0.0" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Prime Forge">
+  <defs>
+    <linearGradient id="pf-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4d17"/>
+      <stop offset="1" stop-color="#ffb21f"/>
+    </linearGradient>
+  </defs>
+  <path d="M128 16 L225 72 V184 L128 240 L31 184 V72 Z" fill="url(#pf-g)" stroke="url(#pf-g)" stroke-width="10" stroke-linejoin="round"/>
+  <g fill="#0b0c10">
+    <path fill-rule="evenodd" d="M88 54 H148 A37 37 0 0 1 148 128 H114 V170 H88 Z"/>
+    <path d="M56 166 H142 C142 178 134 184 126 186 L130 204 H78 L84 186 C68 184 58 176 56 166 Z"/>
+  </g>
+  <path d="M142 82 L148.5 95 L162 101 L148.5 107 L142 120 L135.5 107 L122 101 L135.5 95 Z" fill="url(#pf-g)"/>
+</svg>

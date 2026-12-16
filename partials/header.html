@@ -1,0 +1,37 @@
+{{SPRITE}}
+<div class="pf-bg" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <nav class="nav" aria-label="Primary">
+    <a href="{{ROOT}}index.html" class="brand" aria-label="Prime Forge — home">
+      <svg class="brand-mark" viewBox="0 0 256 256" aria-hidden="true"><use href="#pf-mark"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">PRIME<b>FORGE</b></span>
+        <span class="brand-tag">Esports • Community • Competitive</span>
+      </span>
+    </a>
+    <div class="nav-right">
+      <div class="nav-links" id="navMenu" data-navlinks>
+        <a href="{{ROOT}}index.html" data-nav="home">Home</a>
+        <a href="{{ROOT}}blog.html" data-nav="blog">News</a>
+        <a href="{{ROOT}}event.html" data-nav="events">Events</a>
+        <a href="{{ROOT}}games.html" data-nav="games">Games</a>
+        <a href="{{ROOT}}download.html" data-nav="downloads">Downloads</a>
+        <div class="nav-item" data-dropdown>
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="navMore">Community <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div class="nav-mega" id="navMore">
+            <a href="{{ROOT}}about.html" data-nav="about"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>About<small>Who we are</small></span></a>
+            <a href="{{ROOT}}reels.html" data-nav="reels"><svg class="icon" aria-hidden="true"><use href="#i-clapperboard"/></svg><span>Highlights<small>Clips and reels</small></span></a>
+            <a href="{{ROOT}}roblox.html" data-nav="roblox"><svg class="icon" aria-hidden="true"><use href="#i-code-xml"/></svg><span>Roblox scripts<small>Copy-ready loadstrings</small></span></a>
+            <a href="{{ROOT}}pubgsteam.html" data-nav="pubg"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span>PUBG Steam<small>Launch options</small></span></a>
+            <a href="{{ROOT}}donate.html" data-nav="donate"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span>Donate<small>Support the project</small></span></a>
+          </div>
+        </div>
+        <a href="{{ROOT}}contact.html" data-nav="contact">Support</a>
+      </div>
+      <span class="version-badge" title="Prime Forge version">v{{VERSION_SHORT}}</span>
+      <a class="btn btn-primary btn-sm btn-discord nav-cta" href="{{DISCORD}}" target="_blank" rel="noopener" aria-label="Join our Discord"><svg class="icon icon-fill" aria-hidden="true"><use href="#b-discord"/></svg><span class="nav-cta-label">Discord</span></a>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
