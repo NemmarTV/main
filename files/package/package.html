@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Prime Forge Private Resources</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="description" content="Authorized private downloads for Prime Forge members." />
+  <!-- pf:head -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0b0f" />
+<meta name="color-scheme" content="dark" />
+<meta name="application-name" content="Prime Forge" />
+<link rel="icon" type="image/svg+xml" href="../../images/brand/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/brand/favicon-32.png" />
+<link rel="apple-touch-icon" href="../../images/brand/apple-touch-icon.png" />
+<link rel="manifest" href="../../manifest.webmanifest" />
+<link rel="preload" href="../../fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../../fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+<script>document.documentElement.classList.add("js");</script>
+<script src="../../js/maintenance.js?v=5.0.0"></script>
+<link rel="stylesheet" href="../../css/prime-forge.css?v=5.0.0" />
+<link rel="stylesheet" href="../../css/pf-pages.css?v=5.0.0" />
+<link rel="stylesheet" href="../../css/intro.css?v=5.0.0" />
+<link rel="stylesheet" href="../../css/player.css?v=5.0.0" />
+<link rel="canonical" href="https://nemmartv.github.io/main1/files/package/package.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Prime Forge" />
+<meta property="og:title" content="Prime Forge Private Resources" />
+<meta property="og:description" content="Authorized private downloads for Prime Forge members." />
+<meta property="og:url" content="https://nemmartv.github.io/main1/files/package/package.html" />
+<meta property="og:image" content="https://nemmartv.github.io/main1/images/brand/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<!-- /pf:head -->
+  <link rel="stylesheet" href="css/package.css?v=5.0.0" />
+</head>
+<body class="pkg" data-page="package">
+
+  <!-- ========== SCREEN 1: ENTRY CARD ========== -->
+  <div id="screenEntry" class="screen screen-entry">
+    <div class="entry-card">
+      <div class="entry-tags">
+        <span class="tag">Private</span>
+        <span class="tag tag-green">Open</span>
+      </div>
+      <h1 class="entry-title">Prime Forge Private Resources</h1>
+      <div class="entry-thumb">
+        <img src="../../images/brand/prime-forge-mark.svg" alt="" width="80" height="80" />
+      </div>
+      <p class="entry-desc">Authorized private downloads for Prime Forge members: CF-PH client packages and exclusive resources.</p>
+      <div class="entry-meta">
+        <span class="chip">Secure</span>
+        <span class="chip">Multi-file</span>
+      </div>
+      <button type="button" id="btnEnterGate" class="pkg-btn block">Enter</button>
+      <p style="margin-top:14px;text-align:center;"><a class="btn-link" href="../../download.html">Back to downloads</a></p>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 2: SIGN-IN ========== -->
+  <div id="serverLock" class="screen screen-lock" hidden role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-box">
+      <div class="lock-ring" aria-hidden="true"><img src="../../images/brand/prime-forge-mark.svg" alt="" width="64" height="64" /></div>
+      <div class="lock-badge">Restricted access</div>
+      <h1 class="lock-title" id="lockTitle">Members only</h1>
+      <p class="lock-sub">Authorized members only</p>
+      <div class="lock-body-box">
+        <p>This download area is for <strong>authorized members</strong>. Please don't share your access or redistribute the files.</p>
+        <p>Enter your credentials below to continue.</p>
+      </div>
+      <div class="lock-field">
+        <div class="lock-input-wrap" style="margin-bottom:10px;">
+          <input type="text" id="serverUsername" placeholder="Username" aria-label="Username" autocomplete="username" spellcheck="false" />
+        </div>
+        <div class="lock-input-wrap">
+          <input type="password" id="serverPassword" placeholder="Access password" aria-label="Access password" autocomplete="current-password" />
+          <button type="button" id="lockTogglePw" class="lock-eye" aria-label="Show password">Show</button>
+        </div>
+        <p class="lock-error" id="lockError" role="alert" hidden>Incorrect username or password.</p>
+      </div>
+      <div class="lock-countdown" id="lockCountdown">Wait <span id="countNum">6</span>s to activate…</div>
+      <p class="lock-status" id="lockStatus" role="status" aria-live="polite"></p>
+      <button type="button" id="enterBtn" class="pkg-btn block" disabled>Sign in</button>
+    </div>
+  </div>
+
+  <!-- ========== SCREEN 3: DOWNLOADS ========== -->
+  <div id="mainContent" class="screen screen-main" hidden>
+    <header class="pkg-header">
+      <a href="../../index.html" class="pkg-brand">
+        <img src="../../images/brand/prime-forge-mark.svg" alt="" width="32" height="32" />
+        <span>PRIME FORGE</span>
+      </a>
+      <div class="pkg-header-end">
+        <span class="pkg-ver">v5.0</span>
+        <button type="button" id="pkgLogoutBtn" class="pkg-btn-ghost">Log out</button>
+      </div>
+    </header>
+
+    <main class="pkg-main" id="main">
+      <div class="pkg-hero">
+        <span class="pkg-pill">DOWNLOADS</span>
+        <h1 class="pkg-title">Prime Forge <span>Private</span></h1>
+        <p class="pkg-sub">Authorized members only. Please do not redistribute.</p>
+      </div>
+
+      <div class="file-grid" id="fileGrid">
+        <article class="file-card" data-id="cfpt" data-file="https://www.dropbox.com/scl/fi/j4hreu7cm30i2dioiynrv/CF-PH.rar?rlkey=2v25bjafanojkthcwyrjil10x&st=8lyqyjd0&dl=1" data-password="1107" data-size="~4.5 MB" data-name="CF-PH PT 2026">
+          <div class="file-card-top">
+            <span class="tag">Resources</span>
+            <span class="tag tag-green">Updated 2026</span>
+            <span class="tag tag-gold">Exclusive</span>
+          </div>
+          <div class="file-card-body">
+            <div class="file-icon"><img src="../../images/cfpt-icon.png" alt="" loading="lazy" /></div>
+            <div>
+              <h3>CF-PH PT 2026</h3>
+              <p>Private package for authorized Prime Forge players only.</p>
+              <div class="file-meta">
+                <span class="chip">ZIP</span>
+                <span class="chip">~4.5 MB</span>
+                <span class="chip">CrossFire PH</span>
+              </div>
+            </div>
+          </div>
+          <div class="file-actions">
+            <button type="button" class="pkg-btn btn-download" data-id="cfpt">Download</button>
+            <a href="../../download.html" class="pkg-btn-ghost">All downloads</a>
+          </div>
+        </article>
+
+        <!--
+          Add more packages by copying the <article> above and changing data-id, data-file (a URL or a file
+          next to this page), data-password and data-name. Two earlier placeholder cards (resource-1101.rar,
+          resource-1105.rar) were removed because those files were never uploaded.
+        -->
+      </div>
+
+      <div class="system-alert">
+        <div class="alert-title">Members only</div>
+        <p>These files are for authorized members. Please don't redistribute them. Need access? Contact the owner.</p>
+      </div>
+    </main>
+
+    <footer class="pkg-footer">
+      <span>© 2026 Prime Forge · Private resources</span>
+      <span><a href="../../contact.html">Contact</a> · <a href="../../index.html">Home</a></span>
+    </footer>
+  </div>
+
+  <!-- ========== DOWNLOAD MODAL ========== -->
+  <div id="dlModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">Preparing download…</h2>
+          <p id="modalSub">Verifying authorization…</p>
+        </div>
+        <button type="button" id="modalClose" class="modal-x" aria-label="Close">×</button>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-row">
+          <span id="progressLabel">Initializing…</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div id="modalReady" class="modal-ready" hidden>
+        <p class="modal-hint-label">Enter the file password to unlock the download:</p>
+        <div class="modal-pw-row">
+          <div class="lock-input-wrap modal-input">
+            <input type="password" id="filePassword" placeholder="Password" aria-label="File password" autocomplete="off" />
+            <button type="button" id="fileTogglePw" class="lock-eye" aria-label="Show password">Show</button>
+          </div>
+          <button type="button" id="btnConfirmPw" class="pkg-btn">Confirm</button>
+        </div>
+        <p class="modal-error" id="filePwError" role="alert" hidden>Incorrect password.</p>
+        <p class="modal-hint">Hint: contact Prime Forge management for access.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/gate.js?v=5.0.0"></script>
+  <script src="js/main.js?v=5.0.0"></script>
+</body>
+</html>
